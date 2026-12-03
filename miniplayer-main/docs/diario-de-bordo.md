@@ -1,7 +1,7 @@
 # Diário de bordo
 ## Missão M01 — 11/11
 - Integrantes e papéis:
-   ANA SORAIA BARROSO SILVA
+   ANA SORAIA BARROSO SILVA e
    GABRIEL
 - Objetivo:Implementar a criação e a exclusão de músicas, utilizando alocação dinâmica de memória.
 
