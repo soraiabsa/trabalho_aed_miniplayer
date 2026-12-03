@@ -2,7 +2,7 @@
 ## Missão M01 — 11/11
 - Integrantes e papéis:
    ANA SORAIA BARROSO SILVA( fez o código )e
-   GABRIEL (verificou e corrigiu)
+   Gabriel Lucas Araújo Matos (verificou e corrigiu)
 - Objetivo:Implementar a criação e a exclusão de músicas, utilizando alocação dinâmica de memória.
 
 
@@ -36,7 +36,7 @@ Registrar os contratos das funções implementadas e continuar a implementação
 
 ## Missão M02 — 20/11
 
-- Integrante: ANA SORAIA BARROSO SILVA (fez o código ) E GABRIEl(corrigiu e verificou)
+- Integrante: ANA SORAIA BARROSO SILVA (fez o código ) E Gabriel Lucas Araújo Matos(corrigiu e verificou)
 - Objetivo: implementar a criação, as consultas e a destruição de uma lista vazia.
 
 ### O que foi implementado
@@ -52,7 +52,7 @@ A estrutura interna da lista e o tipo t_elem foram mantidos em src/lse.c, sem ex
 A lista foi inicializada sem nós e com tamanho igual a zero. A função de destruição libera a estrutura da lista sem tentar liberar cargas de terceiros.
 
 ## Missão M03 
-- Integrantes e papéis: **ANA SORAIA BARROSO SILVA** (codificação) e **GABRIEL** (revisão).
+- Integrantes e papéis: **ANA SORAIA BARROSO SILVA** (codificação) e **Gabriel Lucas Araújo Matos** (revisão).
 - Objetivo: construir e percorrer a lista (inserir no início, percorrer por callback, destruir nós e cargas).
 - O que implementamos: `criar_elem_lse` (interna), `lse_inserir_inicio`, `lse_percorrer`, nova `lse_destruir`; declaração de `lse_percorrer` em `lse.h`. Escrevemos `test_m03.c` (os espaços `assert(1==0)` eram marcadores de teste a completar).
 - Decisões técnicas e justificativas:
@@ -69,7 +69,7 @@ A lista foi inicializada sem nós e com tamanho igual a zero. A função de dest
 - Próxima ação: iniciar a M04 (inserir no fim, buscar, remover).
 
 ## Missão M04 
-- Integrantes e papéis: **GABRIEL** (codificação) e **ANA SORAIA BARROSO SILVA** (revisão).
+- Integrantes e papéis: **Gabriel Lucas Araújo Matos** (codificação) e **ANA SORAIA BARROSO SILVA** (revisão).
 - Objetivo: inserção no fim, busca e remoção com callback de comparação.
 - O que implementamos: `lse_inserir_fim` (percorrendo a cadeia, O(n)), `lse_remover_inicio`, `lse_buscar`, `lse_remover`. Completamos os testes marcados como "implementar" em `test_m04.c` (inserção no fim, busca, remoção meio/fim/início/único, duplicadas e `remover_inicio`) sem alterar as asserções fornecidas.
 - Decisões técnicas e justificativas: remoção com ponteiro `anterior`; `lse_remover` só remove a primeira ocorrência e libera só o nó; busca/remoção não usam cargas `NULL` (ambiguidade documentada; ver `contratos.md` para a proposta de API futura).
@@ -83,7 +83,7 @@ A lista foi inicializada sem nós e com tamanho igual a zero. A função de dest
 - Próxima ação: inserção ordenada (M05) e pilha (M06).
 
 ## Missão M05 
-- Integrantes e papéis: **ANA SORAIA BARROSO SILVA** (codificação) e **GABRIEL** (revisão).
+- Integrantes e papéis: **ANA SORAIA BARROSO SILVA** (codificação) e **Gabriel Lucas Araújo Matos** (revisão).
 - Objetivo: inserção ordenada genérica na LSE, com testes e regressão das missões anteriores.
 - O que implementamos: `lse_inserir_ordenado` em `src/lse.c` (ponteiros `anterior`, atual e `novo`; ordem crescente; estável em empates). Instalamos o pacote `missoes/M05/` e completamos os três testes marcados com `assert(1==0)` em `test_m05.c` (vazia/início/meio/fim, duplicados estáveis, inválidos e reinserção). Um teste extra com `int` e `t_musica` ficou em `tests/test_lse_ordenado.c`.
 - Decisões técnicas e justificativas:
@@ -102,7 +102,7 @@ A lista foi inicializada sem nós e com tamanho igual a zero. A função de dest
 - Próxima ação: pilha.
 
 ## Missão M06 
-- Integrantes e papéis: **GABRIEL** (codificação) e **ANA SORAIA BARROSO SILVA** (revisão).
+- Integrantes e papéis: **Gabriel Lucas Araújo Matos** (codificação) e **ANA SORAIA BARROSO SILVA** (revisão).
 - Objetivo: TAD Pilha por composição com a LSE.
 - O que implementamos: `pilha_criar` (libera a alocação parcial se `lse_criar` falhar), `pilha_empilhar`, `pilha_desempilhar`, `pilha_topo`, `pilha_destruir`, todas delegando à interface pública de `lse.h`. Teste próprio: `tests/test_pilha_intercalacao.c`.
 - Decisões técnicas: topo = cabeça da lista; `struct pilha` privada; nenhum acesso a `t_elem`.
@@ -116,7 +116,7 @@ A lista foi inicializada sem nós e com tamanho igual a zero. A função de dest
 - Próxima ação: histórico (player).
 
 ## Missão M07 
-- Integrantes e papéis: **ANA SORAIA BARROSO SILVA** (codificação) e **GABRIEL** (revisão).
+- Integrantes e papéis: **ANA SORAIA BARROSO SILVA** (codificação) e **Gabriel Lucas Araújo Matos** (revisão).
 - Objetivo: navegação anterior/avançar com duas pilhas.
 - O que implementamos: `include/player.h` e `src/player.c` (`player_criar`, `player_reproduzir`, `player_anterior`, `player_avancar`, `player_atual`, `player_destruir`). Teste próprio: `tests/test_player.c`.
 - Decisões técnicas:
@@ -133,7 +133,7 @@ A lista foi inicializada sem nós e com tamanho igual a zero. A função de dest
 - Próxima ação: fila e otimização da LSE.
 
 ## Missão M08 
-- Integrantes e papéis: **GABRIEL** (codificação) e **ANA SORAIA BARROSO SILVA** (revisão).
+- Integrantes e papéis: **Gabriel Lucas Araújo Matos** (codificação) e **ANA SORAIA BARROSO SILVA** (revisão).
 - Objetivo: fila FIFO por composição e inserção no fim em O(1).
 - O que implementamos:
   - **Etapa A:** `fila_criar`, `fila_enfileirar` (`lse_inserir_fim`), `fila_desenfileirar`, `fila_frente`, `fila_destruir`.
@@ -152,7 +152,7 @@ A lista foi inicializada sem nós e com tamanho igual a zero. A função de dest
 ## Dia 5 — 02/12 (quarta-feira)
 
 ## Fechamento e regressão geral — 02/12
-- Integrantes e papéis: **GABRIEL** (execução e revisão dos testes) e **ANA SORAIA BARROSO SILVA** (documentação).
+- Integrantes e papéis: **Gabriel Lucas Araújo Matos** (execução e revisão dos testes) e **ANA SORAIA BARROSO SILVA** (documentação).
 - Atividades:
   - Integramos os Makefiles das missões ao `Makefile` principal (`-include $(wildcard missoes/M*/Makefile.incremental)` e alvo `test_missoes`) e acrescentamos os testes próprios ao `make test`.
   - Rodamos `make`, `make test` e `make test_missoes`; repetimos todos os testes com `-fsanitize=address,undefined` (inclui LeakSanitizer): sem erros nem vazamentos.
