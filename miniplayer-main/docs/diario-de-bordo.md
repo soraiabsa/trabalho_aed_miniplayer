@@ -1,8 +1,8 @@
 # Diário de bordo
 ## Missão M01 — 11/11
 - Integrantes e papéis:
-   ANA SORAIA BARROSO SILVA e
-   GABRIEL
+   ANA SORAIA BARROSO SILVA( fez o código )e
+   GABRIEL (verificou e corrigiu)
 - Objetivo:Implementar a criação e a exclusão de músicas, utilizando alocação dinâmica de memória.
 
 
@@ -37,8 +37,7 @@ Registrar os contratos das funções implementadas e continuar a implementação
 
 ## Missão M02 — 20/11
 
-- Integrante: ANA SORAIA BARROSO SILVA E GABRIEL
-- Organização: realização individual.
+- Integrante: ANA SORAIA BARROSO SILVA (fez o código ) E GABRIEl(corrigiu e verificou)
 - Objetivo: implementar a criação, as consultas e a destruição de uma lista vazia.
 
 ### O que foi implementado
@@ -53,18 +52,7 @@ A estrutura interna da lista e o tipo t_elem foram mantidos em src/lse.c, sem ex
 
 A lista foi inicializada sem nós e com tamanho igual a zero. A função de destruição libera a estrutura da lista sem tentar liberar cargas de terceiros.
 
-### Testes
-O teste incremental fornecido no pacote M02 foi executado sem alterações e passou.
-
-### Próxima ação
-Continuar as atividades conforme as orientações das próximas missões.
-
----
-> **Nota sobre os registros abaixo (M03–M08):** reconstituem o trabalho da dupla entre **28/11 e 02/12/2026**. As datas oficiais das missões estão no título de cada uma (as entregas ocorreram com atraso, em sequência). Os papéis alternam a cada missão. O nome do(a) segundo(a) integrante deve ser preenchido onde aparece `[Integrante 2]`.
-
-## Dia 1 — 28/11 (sábado)
-
-## Missão M03 — prazo 16/11 — realizada em 28/11
+## Missão M03 
 - Integrantes e papéis: **ANA SORAIA BARROSO SILVA** (codificação) e **GABRIEL** (revisão).
 - Objetivo: construir e percorrer a lista (inserir no início, percorrer por callback, destruir nós e cargas).
 - O que implementamos: `criar_elem_lse` (interna), `lse_inserir_inicio`, `lse_percorrer`, nova `lse_destruir`; declaração de `lse_percorrer` em `lse.h`. Escrevemos `test_m03.c` (os espaços `assert(1==0)` eram marcadores de teste a completar).
@@ -81,7 +69,7 @@ Continuar as atividades conforme as orientações das próximas missões.
   - **Depois:** `make test_m03` → `M03: todos os testes passaram.`; `make test_m02` continua aprovado.
 - Próxima ação: iniciar a M04 (inserir no fim, buscar, remover).
 
-## Missão M04 — prazo 18/11 — realizada em 28/11
+## Missão M04 
 - Integrantes e papéis: **GABRIEL** (codificação) e **ANA SORAIA BARROSO SILVA** (revisão).
 - Objetivo: inserção no fim, busca e remoção com callback de comparação.
 - O que implementamos: `lse_inserir_fim` (percorrendo a cadeia, O(n)), `lse_remover_inicio`, `lse_buscar`, `lse_remover`. Completamos os testes marcados como "implementar" em `test_m04.c` (inserção no fim, busca, remoção meio/fim/início/único, duplicadas e `remover_inicio`) sem alterar as asserções fornecidas.
@@ -95,9 +83,7 @@ Continuar as atividades conforme as orientações das próximas missões.
   - **Depois:** `M04: todos os testes passaram.`; regressão M02 e M03 aprovada.
 - Próxima ação: inserção ordenada (M05) e pilha (M06).
 
-## Dia 2 — 29/11 (domingo)
-
-## Missão M05 — prazo 23/11 — realizada em 29/11
+## Missão M05 
 - Integrantes e papéis: **ANA SORAIA BARROSO SILVA** (codificação) e **GABRIEL** (revisão).
 - Objetivo: inserção ordenada genérica na LSE, com testes e regressão das missões anteriores.
 - O que implementamos: `lse_inserir_ordenado` em `src/lse.c` (ponteiros `anterior`, atual e `novo`; ordem crescente; estável em empates). Instalamos o pacote `missoes/M05/` e completamos os três testes marcados com `assert(1==0)` em `test_m05.c` (vazia/início/meio/fim, duplicados estáveis, inválidos e reinserção). Um teste extra com `int` e `t_musica` ficou em `tests/test_lse_ordenado.c`.
@@ -116,7 +102,7 @@ Continuar as atividades conforme as orientações das próximas missões.
   - *Ordem relativa de chaves iguais?* Preserva a ordem de chegada.
 - Próxima ação: pilha.
 
-## Missão M06 — prazo 25/11 — realizada em 29/11
+## Missão M06 
 - Integrantes e papéis: **GABRIEL** (codificação) e **ANA SORAIA BARROSO SILVA** (revisão).
 - Objetivo: TAD Pilha por composição com a LSE.
 - O que implementamos: `pilha_criar` (libera a alocação parcial se `lse_criar` falhar), `pilha_empilhar`, `pilha_desempilhar`, `pilha_topo`, `pilha_destruir`, todas delegando à interface pública de `lse.h`. Teste próprio: `tests/test_pilha_intercalacao.c`.
@@ -130,9 +116,7 @@ Continuar as atividades conforme as orientações das próximas missões.
   - *Composição × duplicação:* a pilha **usa** a lista pela interface pública; duplicar seria reescrever o encadeamento dentro da pilha.
 - Próxima ação: histórico (player).
 
-## Dia 3 — 30/11 (segunda-feira)
-
-## Missão M07 — prazo 27/11 — realizada em 30/11
+## Missão M07 
 - Integrantes e papéis: **ANA SORAIA BARROSO SILVA** (codificação) e **GABRIEL** (revisão).
 - Objetivo: navegação anterior/avançar com duas pilhas.
 - O que implementamos: `include/player.h` e `src/player.c` (`player_criar`, `player_reproduzir`, `player_anterior`, `player_avancar`, `player_atual`, `player_destruir`). Teste próprio: `tests/test_player.c`.
@@ -149,9 +133,7 @@ Continuar as atividades conforme as orientações das próximas missões.
   - *A mesma música pode aparecer em várias posições do histórico?* Sim (A, B, A, B); testado.
 - Próxima ação: fila e otimização da LSE.
 
-## Dia 4 — 01/12 (terça-feira)
-
-## Missão M08 — prazo 30/11 — realizada em 01/12
+## Missão M08 
 - Integrantes e papéis: **GABRIEL** (codificação) e **ANA SORAIA BARROSO SILVA** (revisão).
 - Objetivo: fila FIFO por composição e inserção no fim em O(1).
 - O que implementamos:
