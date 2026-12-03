@@ -33,7 +33,6 @@ Durante a implementação, comentários antigos do código inicial foram mantido
 
 - Próxima ação:
 Registrar os contratos das funções implementadas e continuar a implementação das estruturas de dados previstas nas próximas missões.
-> Duplicar esta seção a cada missão e alternar os papéis na dupla.
 
 ## Missão M02 — 20/11
 
