@@ -118,3 +118,27 @@ Mapa final de dependências:
 - **Quem é dono das cargas?** Quem as criou. A lista/pilha/fila só são donas dos **nós**; as cargas só são liberadas se for passado um callback destrutor em `*_destruir`. A biblioteca é dona das músicas.
 - **Como tratar referências compartilhadas?** Histórico, avanço e fila guardam ponteiros emprestados e são destruídos com callback `NULL`. Antes de liberar uma música é preciso removê-la de fila e histórico (exclusão segura fica para a integração; ver diário M07).
 - **Quando adicionar o ponteiro `fim`?** Quando uma operação frequente passa a depender do último nó: a fila enfileira no fim a cada operação, então na M08 trocou-se O(n) por O(1) ao custo de manter `fim` correto em todas as mutações.
+
+## M09 — Fila de reprodução no `player`
+
+```
+t_player ─► atual ─────► t_musica (emprestada)
+         ─► historico ─► t_pilha
+         ─► avanco ────► t_pilha
+         ─► fila ──────► t_fila ─► t_lse (frente = início)      [novo]
+```
+`player.c` usa apenas `pilha_*` e `fila_*`; nenhum nó é acessado. `player_proximo` consulta `fila_frente`, chama `player_reproduzir` (que pode falhar ao empilhar a atual) e só então `fila_desenfileirar`, que não aloca: a ordem preserva fila e estado em caso de falha. Navegação (`anterior`/`avançar`) e fila são independentes. Dependências: `player → pilha, fila → lse`, `player → musica`.
+
+## M10 — Persistência (`persistencia`)
+
+Módulo novo que depende só de `lse` e `musica`. `biblioteca_salvar` valida todos os registros com `lse_percorrer` **antes** de `fopen("w")` e grava com um segundo percurso; o contexto (`FILE *`, indicador de erro) é uma `static` privada, não reentrante. `biblioteca_carregar` lê por `fgetc` (detecta NUL e linha > 255 bytes), separa quatro campos, converte com `strtol` (intervalo e consumo integral), cria cada música e insere com `lse_inserir_fim`; em erro destrói a música não inserida e a lista parcial com `musica_destruir`. Nenhum ponteiro, nó ou struct binária é gravado.
+
+## M11 — Aplicação integrada
+
+`miniplayer_executar` (em `miniplayer.c`) mantém dois objetos locais: `biblioteca` (dona das músicas) e `player` (só referências). Não foi criado TAD novo.
+
+- **Carregar:** carrega nova biblioteca → cria novo player → só então destrói o player antigo e depois a biblioteca antiga. Qualquer falha preserva a sessão.
+- **Sair:** salva a biblioteca (erro de gravação pergunta se deve sair mesmo assim) e destrói o player **antes** da biblioteca.
+- **Arquivo padrão inválido na inicialização:** biblioteca vazia e salvamento automático desativado para não destruir o arquivo; a opção 11 reativa o salvamento no caminho padrão.
+- **IDs duplicados:** o cadastro os recusa; arquivos carregados podem tê-los (M10 não exige unicidade). Busca/seleção/enfileiramento por ID usam a primeira ocorrência; a listagem exibe a posição.
+- `Makefile`: alvo `build/miniplayer` agora liga todos os módulos.

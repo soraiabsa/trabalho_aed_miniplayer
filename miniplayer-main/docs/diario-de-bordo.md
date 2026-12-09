@@ -159,3 +159,30 @@ A lista foi inicializada sem nós e com tamanho igual a zero. A função de dest
   - Atualizamos README, arquitetura, contratos e relatório de testes; marcamos os checklists das missões.
 - Pendências: M09 (integração do MiniPlayer: biblioteca, fila de reprodução e player em `miniplayer.c`) e exclusão segura de músicas (remover referências de fila/histórico antes de liberar). Esses itens não têm enunciado no pacote e **não foram implementados**.
 - Commits: sugerimos um commit por missão (`M03: ...` até `M08: ...`) e um de fechamento; não foram executados neste registro.
+
+## Missão M09 — 02/12
+- Integrantes e papéis: a preencher pela dupla (implementação feita com auxílio de IA generativa, revisão pendente da dupla).
+- Objetivo: integrar a fila FIFO da M08 ao `player` da M07.
+- O que implementamos: `player_enfileirar`, `player_proxima` e `player_proximo` (declarados em `include/player.h`); campo privado `t_fila *fila` em `src/player.c`, com criação e destruição atualizadas (falha em qualquer alocação libera o que já existe). Teste próprio: `tests/test_player_fila.c`.
+- Decisões técnicas: `player_proximo` consulta a frente, chama `player_reproduzir` e só então `fila_desenfileirar`; assim, falha ao empilhar a atual deixa fila e estado intactos. Fila e navegação são independentes.
+- Problemas e soluções: `player.c` passou a depender de `fila.c`, e as regras antigas `test_player` (Makefile) e `test_m07_incremental` (M07) não o ligavam (erro de link). Sem editar essas regras, acrescentamos duas linhas de dependência (`src/fila.c`) no fim do `Makefile` raiz.
+- Evidências: antes, `make test_m09` falhou com `undefined reference to player_enfileirar`; depois, `M09: testes aprovados.` e `test_player_fila: OK` (inclui falha de `malloc` simulada).
+- Próxima ação: persistência.
+
+## Missão M10 — 04/12
+- Integrantes e papéis: a preencher pela dupla.
+- Objetivo: salvar e carregar a biblioteca em arquivo textual.
+- O que implementamos: `include/persistencia.h` e `src/persistencia.c` (`biblioteca_salvar`, `biblioteca_carregar`). Teste próprio: `tests/test_persistencia.c`.
+- Decisões técnicas: validação de todos os registros antes de `fopen("w")` (registro inválido não destrói o arquivo anterior); contexto de salvamento como `static` privada (não reentrante); leitura por `fgetc` para detectar NUL e excesso de 255 bytes; conversão de inteiros com `strtol` exigindo primeiro caractere sinal/dígito (evita o espaço inicial aceito por `strtol`), `errno`, consumo integral e intervalo de `int`; em erro, a música ainda não inserida e a lista parcial são destruídas.
+- Problemas e soluções: antes de existir o módulo o teste não compilava (`persistencia.h` inexistente), como previsto.
+- Evidências: `make test_m10` → `M10: testes passaram`; `test_persistencia: OK`; ASan/UBSan/LeakSanitizer sem relatos.
+- Limites: erro de E/S pode deixar arquivo parcial; sem gravação atômica; os testes não injetam falha de alocação nem de escrita tardia no módulo de persistência.
+- Próxima ação: integração e testes finais.
+
+## Missão M11 — 07/12
+- Integrantes e papéis: a preencher pela dupla.
+- Objetivo: aplicação executável integrada, regressão e testes finais.
+- O que implementamos: `miniplayer_executar` em `src/miniplayer.c` (menu: cadastrar, listar, localizar por ID, selecionar, atual, enfileirar, próxima, consumir fila, anterior, avançar, salvar, carregar, sair); `main.c` chama a aplicação; alvo `build/miniplayer` do `Makefile` liga todos os módulos. Teste próprio: `tests/test_integracao_final.c`. Alvos `test_m11` e `test_m11_san` já existiam.
+- Decisões técnicas: carregar prepara nova biblioteca e novo player antes de substituir os antigos; sair salva e destrói o player antes da biblioteca; arquivo padrão existente porém inválido na inicialização desativa o salvamento automático; cadastro recusa IDs repetidos; sem exclusão de músicas.
+- Evidências: ver `docs/relatorio-testes.md` (T50 em diante), incluindo duas execuções do programa e arquivo inválido com sessão preservada.
+- Pendências: M12 (apresentação/ensaio); commits não foram feitos (o pacote recebido não é um repositório Git); `miniplayer_exibir_apresentacao` foi mantida, mas `main` não a chama mais (texto desatualizado da M01).

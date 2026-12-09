@@ -151,3 +151,34 @@ O T04 (`make test` com `test_lse` falhando) foi superado: com `lse_criar`/`lse_r
 - M09 em diante (integração do MiniPlayer, arquivos, apresentação) não foram implementados: o pacote não traz enunciado.
 - Exclusão segura de músicas (remover referências em fila/histórico) ainda não existe.
 - Sem o Valgrind; a verificação de vazamentos foi feita com LeakSanitizer.
+
+## M09 a M11 — Testes executados (resultados reais desta execução)
+
+| ID | Missão | Comando / cenário | Resultado esperado | Resultado obtido | Status |
+|---|---|---|---|---|---|
+| T50 | M09 | `make test_m09` antes da implementação | Falha (esperado) | `undefined reference to player_enfileirar` (erro de link) | Falha esperada |
+| T51 | M09 | `make test_m09` (tabela do enunciado, duplicatas, fila vazia, NULL) | Aprovado | `M09: testes aprovados.` | Aprovado |
+| T52 | M09 | `build/test_player_fila` (teste próprio, `--wrap=malloc`): `player_criar` falhando em cada uma das 7 alocações; falha em `player_enfileirar`; falha ao empilhar a atual em `player_proximo`; frente igual à atual | `NULL`/0, fila e estado preservados | `test_player_fila: OK` | Aprovado |
+| T53 | M10 | `make test_m10` | Aprovado | `M10: testes passaram` | Aprovado |
+| T54 | M10 | `build/test_persistencia` (próprio): ida e volta com INT_MIN/INT_MAX, 79 bytes, duplicatas; 80 bytes, CR/LF/`;`/vazio/sem NUL/duração negativa/carga `NULL` no salvar; `+5`, espaços, `+`, `0x10`, overflow, CRLF, 2ª linha inválida no carregar; arquivo existente intacto após salvar inválido | Conforme contrato | `test_persistencia: OK` | Aprovado |
+| T55 | M11 | `make test_m11` (cenário A,B,C do enunciado + ciclo salvar/carregar) | Aprovado | `M11: integracao aprovada` | Aprovado |
+| T56 | M11 | `make test_m11_san` (ASan + UBSan, `detect_leaks=1`) | Sem relatos | `M11: integracao aprovada`, sem relatos | Aprovado |
+| T57 | M11 | `build/test_integracao_final` (próprio): biblioteca vazia; IDs repetidos; mesma música 3× na fila; arquivo inválido não afeta sessão em uso | Conforme contrato | `test_integracao_final: OK` | Aprovado |
+| T58 | Geral | `make clean && make` | Sem avisos (`-Wall -Wextra -Wpedantic`) | 0 avisos | Aprovado |
+| T59 | Geral | `make test` (12 executáveis da raiz) | Todos aprovados | Todos `OK`, exit 0 | Aprovado |
+| T60 | Geral | `make test_missoes` (M02 a M11) | Todos aprovados | M02…M11 aprovados, exit 0 | Aprovado |
+| T61 | Geral | Todos os testes da raiz e M03–M10 recompilados com `-fsanitize=address,undefined` e `detect_leaks=1` | Sem relatos | Todos exit 0, sem relatos | Aprovado |
+| T62 | M11 | Programa, execução 1: cadastrar 3 músicas, ID repetido recusado, selecionar, enfileirar 2, próxima/anterior/avançar, sair | Arquivo `data/biblioteca.txt` com 3 linhas | `1;Aquarela;Toquinho;240`, `2;Asa Branca;Luiz Gonzaga;180`, `3;Garota de Ipanema;Tom Jobim;200` | Aprovado |
+| T63 | M11 | Programa, execução 2 (novo processo): `Biblioteca carregada de data/biblioteca.txt (3 musicas).`, listar, tocar, fila, anterior/avançar | Mesmas músicas, mesma ordem | Conforme esperado | Aprovado |
+| T64 | M11 | Opção 12 com arquivo inexistente e com `1;A;B;1` / `2;C;D;x` | `Erro ao carregar: sessao preservada.`; lista, atual e próxima inalteradas | Conforme esperado | Aprovado |
+| T65 | M11 | Opção 12 com arquivo válido de 1 música | Biblioteca substituída, player vazio | `Biblioteca carregada (1 musicas); player reiniciado.`; atual: nenhuma; fila vazia | Aprovado |
+| T66 | M11 | `data/biblioteca.txt` inválido na inicialização, depois sair | Aviso; arquivo não sobrescrito | Arquivo mantido (`1;A;B;x`) | Aprovado |
+| T67 | M11 | Fim da entrada (EOF) sem "Sair"; linha de 600 caracteres | Salva ao encerrar; `Entrada longa demais.` | Conforme esperado | Aprovado |
+| T68 | M11 | Programa sob ASan/UBSan/LeakSanitizer nos cenários T62–T67 | Sem relatos | exit 0, sem relatos | Aprovado |
+
+## M09 a M11 — Casos-limite, falhas e limitações
+
+- **Falha de alocação:** simulada para o player (T52). Para `persistencia` e para a aplicação não há injeção de falha de alocação nem de escrita tardia; a limpeza em erro foi conferida por inspeção e pelos testes de arquivos inválidos sob LeakSanitizer.
+- **`test_falha_alocacao` (M08):** o laço antigo cobre os 5 primeiros pontos de `player_criar`; hoje são 7 alocações. O teste continua aprovado sem alteração; os pontos 6 e 7 estão em `test_player_fila`.
+- **Menu:** a aplicação foi exercitada por roteiros de entrada (T62–T68), não por teste automatizado.
+- **Pendências:** M12; commits Git não realizados; sem Valgrind (LeakSanitizer usado).

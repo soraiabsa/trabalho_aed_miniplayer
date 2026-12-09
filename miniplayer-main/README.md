@@ -18,7 +18,7 @@ Projeto integrador progressivo, em duplas, em C. Reprodução **simulada**.
 ## Como documentar
 Preencher `docs/arquitetura.md`, `docs/contratos.md`, `docs/diario-de-bordo.md` e `docs/relatorio-testes.md` a cada missão. Ver `GUIA_ESTUDANTE.md`.
 
-## Estado atual (02/12/2026)
+## Estado atual (09/12/2026)
 | Missão | Conteúdo | Situação |
 |---|---|---|
 | M01 | `musica_criar` / `musica_destruir` | Concluída |
@@ -29,16 +29,27 @@ Preencher `docs/arquitetura.md`, `docs/contratos.md`, `docs/diario-de-bordo.md` 
 | M06 | Pilha por composição | Concluída |
 | M07 | `player` (histórico e avanço com duas pilhas) | Concluída |
 | M08 | Fila por composição + ponteiro `fim` na LSE (enfileirar O(1)) | Concluída |
-| M09–M12 | Integração, arquivos, testes finais, apresentação | Pendentes (`miniplayer.c` ainda é só a tela de apresentação) |
+| M09 | Fila de reprodução no `player` (`player_enfileirar`, `player_proxima`, `player_proximo`) | Concluída |
+| M10 | Persistência textual da biblioteca (`biblioteca_salvar` / `biblioteca_carregar`) | Concluída |
+| M11 | Aplicação integrada (menu), testes finais e sanitizadores | Concluída |
+| M12 | Apresentação | Pendente |
 
 ### Como executar
 ```bash
 make                  # compila ./build/miniplayer
 make test             # testes da raiz (tests/), incluindo os testes próprios
-make test_missoes     # testes das missões M02 a M08
-make test_m08         # uma missão específica (test_m03, test_m04, ...)
+make test_missoes     # testes das missões M02 a M11
+make test_m11         # uma missão específica (test_m03, test_m04, ...)
+make test_m11_san     # integração M11 com AddressSanitizer + UBSan
+./build/miniplayer    # aplicação (menu textual); biblioteca em data/biblioteca.txt
 ```
 Os Makefiles das missões (`missoes/M*/Makefile.incremental`) são incluídos pelo `Makefile` principal.
 
 ### Módulos novos
 `include/player.h` e `src/player.c` (M07). Testes próprios: `tests/test_pilha_intercalacao.c`, `tests/test_player.c`, `tests/test_lse_fim.c`, `tests/test_falha_alocacao.c` e `tests/test_lse_ordenado.c`.
+
+### Módulos da M09–M11
+`include/persistencia.h` e `src/persistencia.c` (M10). `player` ganhou a fila (M09). `src/miniplayer.c` contém a aplicação com menu (`miniplayer_executar`, M11), ligada por `main.c`. Testes próprios: `tests/test_player_fila.c` (M09), `tests/test_persistencia.c` (M10) e `tests/test_integracao_final.c` (M11).
+
+### Aplicação (M11)
+Ao iniciar, carrega `data/biblioteca.txt` se existir (se existir e for inválido, começa vazia e **não** sobrescreve o arquivo ao sair). Sair (opção 0 ou fim da entrada) salva a biblioteca. A fila, o histórico e a música atual não são persistidos. A chave de busca é o `id`; com IDs repetidos (possíveis em arquivos carregados) vale a **primeira** ocorrência e a listagem mostra a posição de cada música. O cadastro recusa IDs já existentes. Não há exclusão de músicas.

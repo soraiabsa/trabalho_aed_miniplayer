@@ -19,6 +19,16 @@ int player_anterior(t_player *p);
 int player_avancar(t_player *p);
 /* Musica atual, ou NULL se nao houver ou p == NULL. */
 t_musica *player_atual(const t_player *p);
-/* Libera as duas pilhas e o controlador; NUNCA as musicas. Aceita NULL. */
+/* M09: acrescenta a referencia m ao final da fila de reproducao. 1 = sucesso,
+ * 0 = erro (p ou m NULL, ou falta de memoria; estado preservado). Nao altera a
+ * atual nem as pilhas. Duplicatas sao permitidas. */
+int player_enfileirar(t_player *p, t_musica *m);
+/* M09: consulta a frente da fila sem retirar. NULL se vazia ou p NULL. */
+t_musica *player_proxima(const t_player *p);
+/* M09: reproduz a frente da fila (como player_reproduzir) e retira exatamente uma
+ * entrada. 1 = sucesso; 0 = fila vazia, p NULL ou falha na reproducao (fila e
+ * estado anteriores preservados). */
+int player_proximo(t_player *p);
+/* Libera as duas pilhas, a fila e o controlador; NUNCA as musicas. Aceita NULL. */
 void player_destruir(t_player *p);
 #endif

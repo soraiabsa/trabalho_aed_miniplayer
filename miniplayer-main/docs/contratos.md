@@ -170,3 +170,25 @@ Falhas de `malloc` ocorrem antes de qualquer ligação, portanto não alteram a 
 | Destruir | O(n) | O(n) |
 
 Espaço extra: um ponteiro por lista, O(1). Justificativa por inspeção: `lse_inserir_fim` não contém laço; só usa `l->fim`.
+
+## M09 — Fila de reprodução (`include/player.h`)
+
+| Função | Contrato |
+|---|---|
+| `player_enfileirar(p, m)` | 1/0. `p` ou `m` `NULL` → 0. Acrescenta a referência ao fim; não altera atual nem pilhas; duplicatas permitidas; falha de alocação → 0 com fila intacta. O(1). |
+| `player_proxima(p)` | Frente da fila sem retirar; `NULL` se vazia ou `p` `NULL`. O(1). |
+| `player_proximo(p)` | Reproduz a frente (contrato de `player_reproduzir`) e retira exatamente uma entrada: 1. Fila vazia ou `p` `NULL` → 0 sem alteração. Se `player_reproduzir` falhar → 0, fila e estado preservados. Se a frente já é a atual: consome a entrada sem mudar histórico/avanço. Se difere: a atual vai ao histórico e o avanço é esvaziado. O(k+1). |
+| `player_destruir` | Também libera a fila; nunca as músicas. |
+
+`player_anterior`, `player_avancar` e `player_reproduzir` não consomem a fila. Invariante: pilhas e fila nunca guardam `NULL`. Segurança de falhas: reproduzir antes de desenfileirar (a desenfileirar não aloca).
+
+## M10 — Persistência (`include/persistencia.h`)
+
+- `int biblioteca_salvar(const t_lse *biblioteca, const char *caminho)`: 1 se todas as escritas e o `fclose` tiveram sucesso; 0 em erro (argumento `NULL`, caminho vazio, carga `NULL`, título/artista fora de 1–79 bytes, sem NUL ou com `;`/CR/LF, duração negativa, falha de E/S). Valida tudo antes de abrir: registro inválido não toca no arquivo existente. Não modifica lista nem músicas. Erro de E/S pode deixar arquivo parcial (sem substituição atômica). O(n).
+- `t_lse *biblioteca_carregar(const char *caminho)`: nova lista **dona** das músicas (liberar com `lse_destruir(l, musica_destruir)`); `NULL` em qualquer erro (inclui arquivo inexistente), sem vazar a lista parcial. Zero bytes → lista vazia. O(n); memória auxiliar O(1).
+- **Formato:** uma música por linha, `id;titulo;artista;duracao`, sem cabeçalho. `id`: int decimal (pode ser negativo); `duracao`: int decimal ≥ 0; sinal opcional, sem espaços. Título/artista: 1–79 bytes, sem `;`, CR, LF, NUL. Aceita LF, CRLF e última linha sem quebra. Rejeita linhas vazias, campos extras/ausentes, números inválidos ou fora do intervalo de int e linhas com mais de 255 bytes. Ordem e duplicatas são preservadas; IDs não precisam ser únicos.
+- **Não persistidos:** fila, histórico e música atual. Limites: bytes do arquivo são tratados como texto de 8 bits (UTF-8 é preservado, mas o limite é em bytes); não há versão nem checksum.
+
+## M11 — Aplicação (`include/miniplayer.h`)
+
+`int miniplayer_executar(void)`: menu textual na entrada padrão; 0 = encerrou normalmente, 1 = não foi possível iniciar. Entradas inválidas, estruturas vazias e erros geram mensagem sem encerrar. `miniplayer_exibir_apresentacao` foi preservada. Chave de busca = `id` (primeira ocorrência quando repetido). Propriedade: biblioteca possui as músicas; o player só as referencia; player destruído antes da biblioteca.
