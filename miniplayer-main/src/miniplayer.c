@@ -28,8 +28,7 @@ void miniplayer_exibir_apresentacao(void) {
 #define ENTRADA_FIM 0
 #define ENTRADA_LONGA -1
 
-/* Le uma linha da entrada padrao sem o LF/CR final. Linhas maiores que o buffer
- * sao descartadas ate o LF e devolvem ENTRADA_LONGA. EOF devolve ENTRADA_FIM. */
+
 static int ler_entrada(char *entrada) {
     if (fgets(entrada, TAMANHO_ENTRADA, stdin) == NULL) {
         return ENTRADA_FIM;
@@ -59,8 +58,7 @@ static int ler_entrada(char *entrada) {
     return ENTRADA_LIDA;
 }
 
-/* Mostra o rotulo e le uma linha. 1 = lida; 0 = EOF ou entrada longa demais
- * (mensagem ja exibida); *fim_de_entrada indica EOF. */
+
 static int pedir_entrada(const char *rotulo, char *entrada, int *fim_de_entrada) {
     printf("%s", rotulo);
     fflush(stdout);
@@ -102,7 +100,6 @@ static int converter_inteiro(const char *texto, int *valor) {
     return 1;
 }
 
-/* Titulo/artista: 1 a 79 bytes, sem ';' (o salvamento M10 rejeitaria). */
 static int texto_cadastro_valido(const char *texto) {
     size_t tamanho = strlen(texto);
 
