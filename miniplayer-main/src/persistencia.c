@@ -10,16 +10,13 @@
 #define TAMANHO_MAXIMO_TEXTO 79 /* titulo e artista cabem em 80 bytes com o NUL */
 #define QUANTIDADE_CAMPOS 4
 
-/* Contexto privado temporario do salvamento: o callback de lse_percorrer recebe
- * so a carga. E reinicializado a cada chamada de biblioteca_salvar. Solucao
- * sequencial: nao reentrante e nao thread-safe. */
+
 static struct {
     FILE *arquivo;
     int erro;
 } contexto_salvar;
 
-/* Texto valido: 1 a 79 bytes antes do NUL (que precisa existir no vetor de 80),
- * sem ';', CR ou LF. */
+/* Texto valido: 1 a 79 bytes */
 static int texto_valido(const char *texto, size_t capacidade) {
     const char *fim = memchr(texto, '\0', capacidade);
 
@@ -46,7 +43,7 @@ static int musica_valida(const t_musica *musica) {
            musica->duracao >= 0;
 }
 
-/* Percurso de validacao: so marca erro, nao escreve. */
+/*so marca erro, nao escreve. */
 static void validar_musica(void *carga) {
     if (!musica_valida(carga)) {
         contexto_salvar.erro = 1;
@@ -100,9 +97,7 @@ int biblioteca_salvar(const t_lse *biblioteca, const char *caminho) {
 #define LINHA_FIM_ARQUIVO 0
 #define LINHA_INVALIDA -1
 
-/* Le uma linha por caracteres (fgetc), sem o LF e sem o CR de um CRLF. Rejeita
- * linha com mais de TAMANHO_BUFFER_LINHA - 1 bytes, NUL embutido e erro de
- * leitura. Ultima linha sem quebra e aceita; EOF sem nenhum byte e fim. */
+
 static int ler_linha(FILE *arquivo, char *linha) {
     size_t tamanho = 0;
     int caractere;
@@ -156,8 +151,6 @@ static int converter_inteiro(const char *campo, int *valor) {
     return 1;
 }
 
-/* Separa a linha (alterada in loco) em exatamente QUANTIDADE_CAMPOS campos,
- * preservando campos vazios, e valida cada um. 1 = valido. */
 static int interpretar_linha(char *linha, int *id, char **titulo,
                              char **artista, int *duracao) {
     char *campos[QUANTIDADE_CAMPOS];
@@ -176,7 +169,7 @@ static int interpretar_linha(char *linha, int *id, char **titulo,
     }
 
     if (strchr(inicio, ';') != NULL) {
-        return 0; /* campos extras */
+        return 0; /*se tver campos extras */
     }
 
     campos[QUANTIDADE_CAMPOS - 1] = inicio;
@@ -220,7 +213,7 @@ t_lse *biblioteca_carregar(const char *caminho) {
         if (musica == NULL) {
             erro = 1;
         } else if (!lse_inserir_fim(biblioteca, musica)) {
-            musica_destruir(musica); /* ainda nao pertence a lista */
+            musica_destruir(musica); /* nao pertence a lista */
             erro = 1;
         }
     }
@@ -238,7 +231,7 @@ t_lse *biblioteca_carregar(const char *caminho) {
     }
 
     if (erro) {
-        lse_destruir(biblioteca, musica_destruir); /* aceita NULL */
+        lse_destruir(biblioteca, musica_destruir); /* aceita vazio */
         return NULL;
     }
 
