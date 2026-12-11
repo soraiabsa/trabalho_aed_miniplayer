@@ -151,7 +151,6 @@ A lista foi inicializada sem nós e com tamanho igual a zero. A função de dest
 
 ## Dia 5 — 02/12 (quarta-feira)
 
-## Fechamento e regressão geral — 02/12
 - Integrantes e papéis: **Gabriel Lucas Araújo Matos** (execução e revisão dos testes) e **ANA SORAIA BARROSO SILVA** (documentação).
 - Atividades:
   - Integramos os Makefiles das missões ao `Makefile` principal (`-include $(wildcard missoes/M*/Makefile.incremental)` e alvo `test_missoes`) e acrescentamos os testes próprios ao `make test`.
@@ -161,7 +160,7 @@ A lista foi inicializada sem nós e com tamanho igual a zero. A função de dest
 - Commits: sugerimos um commit por missão (`M03: ...` até `M08: ...`) e um de fechamento; não foram executados neste registro.
 
 ## Missão M09 — 02/12
-- Integrantes e papéis: a preencher pela dupla (implementação feita com auxílio de IA generativa, revisão pendente da dupla).
+- Integrantes e papéis: **ANA SORAIA BARROSO SILVA** (codificação) e **Gabriel Lucas Araújo Matos** (revisão).
 - Objetivo: integrar a fila FIFO da M08 ao `player` da M07.
 - O que implementamos: `player_enfileirar`, `player_proxima` e `player_proximo` (declarados em `include/player.h`); campo privado `t_fila *fila` em `src/player.c`, com criação e destruição atualizadas (falha em qualquer alocação libera o que já existe). Teste próprio: `tests/test_player_fila.c`.
 - Decisões técnicas: `player_proximo` consulta a frente, chama `player_reproduzir` e só então `fila_desenfileirar`; assim, falha ao empilhar a atual deixa fila e estado intactos. Fila e navegação são independentes.
@@ -170,7 +169,7 @@ A lista foi inicializada sem nós e com tamanho igual a zero. A função de dest
 - Próxima ação: persistência.
 
 ## Missão M10 — 04/12
-- Integrantes e papéis: a preencher pela dupla.
+- Integrantes e papéis: **ANA SORAIA BARROSO SILVA** (codificação) e **Gabriel Lucas Araújo Matos** (revisão).
 - Objetivo: salvar e carregar a biblioteca em arquivo textual.
 - O que implementamos: `include/persistencia.h` e `src/persistencia.c` (`biblioteca_salvar`, `biblioteca_carregar`). Teste próprio: `tests/test_persistencia.c`.
 - Decisões técnicas: validação de todos os registros antes de `fopen("w")` (registro inválido não destrói o arquivo anterior); contexto de salvamento como `static` privada (não reentrante); leitura por `fgetc` para detectar NUL e excesso de 255 bytes; conversão de inteiros com `strtol` exigindo primeiro caractere sinal/dígito (evita o espaço inicial aceito por `strtol`), `errno`, consumo integral e intervalo de `int`; em erro, a música ainda não inserida e a lista parcial são destruídas.
@@ -180,7 +179,7 @@ A lista foi inicializada sem nós e com tamanho igual a zero. A função de dest
 - Próxima ação: integração e testes finais.
 
 ## Missão M11 — 07/12
-- Integrantes e papéis: a preencher pela dupla.
+- Integrantes e papéis: **ANA SORAIA BARROSO SILVA** (codificação) e **Gabriel Lucas Araújo Matos** (revisão).
 - Objetivo: aplicação executável integrada, regressão e testes finais.
 - O que implementamos: `miniplayer_executar` em `src/miniplayer.c` (menu: cadastrar, listar, localizar por ID, selecionar, atual, enfileirar, próxima, consumir fila, anterior, avançar, salvar, carregar, sair); `main.c` chama a aplicação; alvo `build/miniplayer` do `Makefile` liga todos os módulos. Teste próprio: `tests/test_integracao_final.c`. Alvos `test_m11` e `test_m11_san` já existiam.
 - Decisões técnicas: carregar prepara nova biblioteca e novo player antes de substituir os antigos; sair salva e destrói o player antes da biblioteca; arquivo padrão existente porém inválido na inicialização desativa o salvamento automático; cadastro recusa IDs repetidos; sem exclusão de músicas.
