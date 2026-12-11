@@ -70,7 +70,7 @@ void *lse_primeiro(const t_lse *l) {
 
 /* M03: libera todos os nos e a propria lista. Se destruir_carga != NULL, chama-o
  * uma vez por carga antes de liberar o no; com NULL, as cargas nao sao tocadas
- * (podem estar na pilha, na biblioteca etc.). lista == NULL nao faz nada. */
+ *  lista == NULL nao faz nada. */
 void lse_destruir(t_lse *l, void (*destruir)(void *)) {
     if (l == NULL) {
         return;
@@ -132,7 +132,7 @@ void lse_percorrer(const t_lse *l, t_lse_visitar visitar) {
 /*Funções ainda nao implementadas */
 
 /* M04/M08: insere no fim da lista. Desde a M08 usa o ponteiro fim e NAO percorre
- * nos: O(1) (na M04 era O(n)). Retorna 1 em sucesso e 0 se lista == NULL ou faltar memoria (lista inalterada). */
+ * Retorna 1 em sucesso e 0 se lista == NULL ou faltar memoria (lista inalterada). */
 int lse_inserir_fim(t_lse *l, void *c) {
     if (l == NULL) {
         return 0;
